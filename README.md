@@ -108,6 +108,19 @@ Four regression models are trained and compared:
 
 ### 6. Model Evaluation
 
+Random 80/20 split of transactions (from the notebook output):
+
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| Linear Regression | 3.58 | 4.81 | 0.914 |
+| Decision Tree | 0.57 | 0.86 | 0.997 |
+| **Random Forest** | **0.07** | **0.13** | **0.9999** |
+| Gradient Boosting | 0.11 | 0.15 | 0.9999 |
+
+**How to read these numbers.** An R² of 0.9999 does not mean revenue is easy to forecast. Each product has a fixed price, and the model sees the quantity sold plus the product's attributes (brand, category, cocoa %, weight). So it is mostly learning *quantity × price*, which is arithmetic rather than prediction. The random split also mixes past and future transactions.
+
+**Next step:** reframe the target as next-month revenue per store, using only lagged features (previous months' sales) and a time-based split, so the score reflects genuine forecasting.
+
 ---
 
 ## Key Findings
@@ -118,7 +131,7 @@ Four regression models are trained and compared:
 
 3. **Store type creates structural revenue differences.** Different channels (flagship, franchise, online) produce different average revenue per transaction. Expanding higher-performing channels is a direct growth lever.
 
-4. **Gradient Boosting outperforms all other models.** Sequential boosting captures complex feature interactions that linear models and single trees cannot learn.
+4. **Tree ensembles fit the transaction data almost perfectly.** Random Forest and Gradient Boosting both reach R² 0.9999, with Random Forest lowest on MAE and RMSE. As explained under Model Evaluation, this reflects the fixed price per product rather than forecasting skill.
 
 5. **Quantity alone does not determine revenue.** Price per unit varies significantly across transactions, driven by product tier, store type, and promotional activity. Revenue optimisation requires managing both dimensions simultaneously.
 
